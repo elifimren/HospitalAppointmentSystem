@@ -1,12 +1,29 @@
 package hosp;
 
 import java.sql.*;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Properties;
 
 public class DatabaseManager {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/hospital_db";
-    private static final String USER = "root";
-    private static final String PASSWORD = "Elf2005.";
+    private static final String URL;
+    private static final String USER;
+    private static final String PASSWORD;
+
+    static {
+        Properties props = new Properties();
+        try (FileInputStream in = new FileInputStream("config.properties")) {
+            props.load(in);
+        } catch (IOException e) {
+            throw new RuntimeException(
+                "config.properties not found! Copy config.properties.example to " +
+                "config.properties and fill in your own database credentials.", e);
+        }
+        URL = props.getProperty("db.url");
+        USER = props.getProperty("db.user");
+        PASSWORD = props.getProperty("db.password");
+    }
 
     private static Connection connection;
 
