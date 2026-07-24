@@ -44,3 +44,4 @@ public class DepartmentData {
         "Prof. Dr. Fatma Şahin"
     };
 }
+  

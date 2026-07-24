@@ -219,13 +219,14 @@ public class FormPage extends JFrame {
             return;
         }
 
-        if (Patient.idExists(id)) {
+        // ID kontrolü artık database'den
+        if (DatabaseManager.idExistsInDB(id)) {
             JOptionPane.showMessageDialog(contentPane,
-                "A patient with ID " + id + " already exists!", "Duplicate ID", JOptionPane.ERROR_MESSAGE);
+                "A patient with ID " + id + " already exists!",
+                "Duplicate ID", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        // İsim kontrolü
         String name = txtName.getText().trim();
         if (name.isEmpty()) {
             JOptionPane.showMessageDialog(contentPane,
@@ -233,7 +234,6 @@ public class FormPage extends JFrame {
             return;
         }
 
-        // Soyisim kontrolü
         String surname = txtSurname.getText().trim();
         if (surname.isEmpty()) {
             JOptionPane.showMessageDialog(contentPane,
@@ -241,7 +241,6 @@ public class FormPage extends JFrame {
             return;
         }
 
-        // Cinsiyet kontrolü
         if (genderGroup.getSelection() == null) {
             JOptionPane.showMessageDialog(contentPane,
                 "Please select a gender!", "Validation Error", JOptionPane.ERROR_MESSAGE);
@@ -254,8 +253,11 @@ public class FormPage extends JFrame {
         Patient pat = new Patient(id, age, name, surname, gender);
         Patient.allPatients.add(pat);
 
+        // Database'e kaydet
+        DatabaseManager.savePatient(pat);
+
         JOptionPane.showMessageDialog(contentPane,
-            "Patient saved successfully!\nID: " + id + " | " + name + " " + surname);
+            "Patient saved!\nID: " + id + " | " + name + " " + surname);
 
         clearForm();
     }
